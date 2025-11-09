@@ -42,14 +42,14 @@ impl<T: Serialize> ApiResponse<T> {
         })
     }
 
-    pub fn error(error: String) -> ApiResponse<()> {
+    pub fn error(error: String) -> Self {
         ApiResponse::Error(ErrorResponse {
             error,
             details: None,
         })
     }
 
-    pub fn error_with_details(error: String, details: Vec<String>) -> ApiResponse<()> {
+    pub fn error_with_details(error: String, details: Vec<String>) -> Self {
         ApiResponse::Error(ErrorResponse {
             error,
             details: Some(details),
@@ -59,7 +59,7 @@ impl<T: Serialize> ApiResponse<T> {
 
 // Implement Responder for ApiResponse
 impl<'r, T: Serialize> Responder<'r, 'static> for ApiResponse<T> {
-    fn respond_to(self, req: &'r Request<'_>) -> response::Result<'static> {
+    fn respond_to(self, _req: &'r Request<'_>) -> response::Result<'static> {
         let (status, body) = match &self {
             ApiResponse::Success(_) => (Status::Ok, serde_json::to_string(&self).unwrap()),
             ApiResponse::Error(_) => (Status::BadRequest, serde_json::to_string(&self).unwrap()),

@@ -14,11 +14,11 @@ diesel_migrations = "2.1.0"
 # Database connection pools
 r2d2 = "0.8"
 
-# PostgreSQL driver
-libpq-sys = { version = "0.4", features = ["bundled"] }
+# PostgreSQL driver (bundled with diesel)
+# libpq-sys = { version = "0.4", features = ["bundled"] }
 
-# MySQL driver
-mysqlclient-sys = { version = "0.3", features = ["bundled"] }
+# MySQL driver (bundled with diesel)
+# mysqlclient-sys = { version = "0.3", features = ["bundled"] }
 
 # MongoDB
 mongodb = "2.8"
