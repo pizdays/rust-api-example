@@ -1,0 +1,57 @@
+[package]
+name = "rust-api-tutorial"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Rocket framework
+rocket = { version = "0.5.1", features = ["json"] }
+
+# Diesel ORM with multiple database support
+diesel = { version = "2.1.0", features = ["postgres", "mysql", "sqlite", "r2d2", "chrono"] }
+diesel_migrations = "2.1.0"
+
+# Database connection pools
+r2d2 = "0.8"
+
+# PostgreSQL driver
+libpq-sys = { version = "0.4", features = ["bundled"] }
+
+# MySQL driver
+mysqlclient-sys = { version = "0.3", features = ["bundled"] }
+
+# MongoDB
+mongodb = "2.8"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Date and time
+chrono = { version = "0.4", features = ["serde"] }
+
+# Environment variables
+dotenv = "0.15"
+
+# Error handling
+thiserror = "1.0"
+anyhow = "1.0"
+
+# Async runtime for MongoDB
+tokio = { version = "1", features = ["full"] }
+
+# UUID support
+uuid = { version = "1.0", features = ["serde", "v4"] }
+
+# Logging
+log = "0.4"
+env_logger = "0.11"
+
+# Validation
+validator = { version = "0.16", features = ["derive"] }
+
+[dev-dependencies]
+# Testing
+mockall = "0.12"
+tokio-test = "0.4"
+serial_test = "3.0"
